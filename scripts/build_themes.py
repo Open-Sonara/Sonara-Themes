@@ -32,6 +32,12 @@ TOKENS = ("background", "surface", "surface_alt", "text", "text_muted", "accent"
 CHECKS = (("text", "background", 4.5), ("text", "surface", 4.5), ("text", "surface_alt", 4.5),
           ("text_muted", "background", 3.0), ("accent_text", "accent", 4.5), ("accent", "background", 3.0),
           ("focus", "background", 3.0))  # fmt: skip
+OPTIONAL_TOKENS = ("sidebar", "player", "panel", "glow", "waveform_played", "waveform_rest")
+OPTIONAL_CHECKS = (("text", "sidebar", 4.5), ("text", "player", 4.5), ("text", "panel", 4.5),
+                   ("waveform_played", "player", 3.0))  # fmt: skip
+IMAGE_ROLES = {"preview", "background", "sidebar", "player", "panel", "login"}
+COMPONENT_PARTS = {"seek_bar", "player_bar", "now_playing", "sidebar", "cards", "buttons", "track_rows", "headers",
+                   "background", "typography", "effects", "icons"}  # fmt: skip
 FONTS = {"system", "serif", "mono", "rounded"}
 ID = re.compile(r"^[a-z0-9][a-z0-9-]*(\.[a-z0-9][a-z0-9-]*)+$")
 HEX = re.compile(r"^#[0-9a-f]{6}$")
@@ -77,17 +83,26 @@ def problems_of(theme: dict[str, Any], where: str) -> list[str]:
         problems.append(f"{where}: modes must be dark and/or light")
     for mode, colors in modes.items():
         missing = set(TOKENS) - set(colors)
-        if missing or set(colors) - set(TOKENS):
-            problems.append(f"{where}.{mode}: needs exactly the tokens {', '.join(TOKENS)}")
+        if missing or set(colors) - set(TOKENS) - set(OPTIONAL_TOKENS):
+            problems.append(f"{where}.{mode}: needs the tokens {', '.join(TOKENS)} (optional: {', '.join(OPTIONAL_TOKENS)})")
             continue
         bad = [t for t, c in colors.items() if not HEX.fullmatch(str(c))]
         if bad:
             problems.append(f"{where}.{mode}: lower-case #rrggbb colors ({', '.join(bad)})")
             continue
-        for fg, bg, minimum in CHECKS:
+        checks = [*CHECKS, *((fg, bg, m) for fg, bg, m in OPTIONAL_CHECKS if fg in colors and bg in colors)]
+        if "waveform_played" in colors and "player" not in colors:
+            checks.append(("waveform_played", "background", 3.0))
+        for fg, bg, minimum in checks:
             ratio = contrast(colors[fg], colors[bg])
             if ratio < minimum:
                 problems.append(f"{where}.{mode}: {fg} on {bg} is {ratio}:1 (needs {minimum}:1)")
+    unknown = set(theme.get("images") or {}) - IMAGE_ROLES
+    if unknown:
+        problems.append(f"{where}: images can be {', '.join(sorted(IMAGE_ROLES))} (not {', '.join(sorted(unknown))})")
+    unknown = set(theme.get("components") or {}) - COMPONENT_PARTS
+    if unknown:
+        problems.append(f"{where}: unknown components {', '.join(sorted(unknown))} (Sonara checks the rest on install)")
     return problems
 
 
@@ -132,12 +147,14 @@ def release(name: str) -> Path:
     if target.exists():
         raise SystemExit(f"{target.relative_to(ROOT)} exists; bump the version in theme.json first")
     images = {}
-    for role, filename in (theme.get("images") or {}).items():
-        path = folder / filename
+    for role, value in (theme.get("images") or {}).items():
+        # "file.png", or {"file": "file.png", "fit": "top", "opacity": 0.8} for backgrounds
+        spec = {"file": value} if isinstance(value, str) else dict(value)
+        path = folder / spec.pop("file")
         if not path.is_file():
-            raise SystemExit(f"themes/{name}: {filename} is missing")
+            raise SystemExit(f"themes/{name}: {path.name} is missing")
         images[role] = {"url": f"{RAW}/{path.relative_to(ROOT).as_posix()}",
-                        "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}  # fmt: skip
+                        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), **spec}  # fmt: skip
     frozen = {**theme, "type": "theme"}
     if images:
         frozen["images"] = images

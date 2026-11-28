@@ -1,19 +1,35 @@
 {
   "id": "io.github.open-sonara.nocturne",
   "name": "Nocturne",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Zoey Hart",
   "license": "MIT",
-  "description": "Ink-black with a violet glow over the page and a soft lavender accent. Pairs with the Nocturne layout template (simple sidebar, Now Playing on the right). Dark only.",
+  "description": "Ink-black with a violet glow over the page and a soft lavender accent: a waveform seek bar, pill-shaped navigation and buttons, soft card shadows and format chips in Now Playing. Pairs with the Nocturne layout template (simple sidebar, Now Playing on the right). Dark only.",
   "minimum_sonara_version": "1.0.0",
   "radius": 10,
   "font": "system",
-  "images": { "preview": "preview.png", "background": "background.png" },
+  "images": {
+    "preview": "preview.png",
+    "background": { "file": "background.png", "fit": "top", "opacity": 1.0 }
+  },
   "modes": {
     "dark": {
       "background": "#110e17", "surface": "#1e1928", "surface_alt": "#2a2436", "text": "#f6f3fd",
       "text_muted": "#a8a3b3", "accent": "#a58df3", "accent_text": "#110e17", "border": "#2c2638",
-      "danger": "#ff6b81", "success": "#4ade80", "warning": "#fbbf24", "focus": "#c4b5fd"
+      "danger": "#ff6b81", "success": "#4ade80", "warning": "#fbbf24", "focus": "#c4b5fd",
+      "sidebar": "#0c0a11", "player": "#141019", "panel": "#15111d", "glow": "#7c5cf0",
+      "waveform_played": "#a58df3", "waveform_rest": "#453c55"
     }
-  }
+  },
+  "components": {
+    "seek_bar": { "style": "waveform", "bars": 110, "gap": 2, "rounded": true },
+    "now_playing": { "artwork": "rounded", "chips": true, "background": "glow" },
+    "sidebar": { "style": "solid", "active": "pill" },
+    "cards": { "shadow": "soft", "hover": "lift" },
+    "buttons": { "shape": "pill" },
+    "headers": { "style": "glow" },
+    "background": { "style": "image" },
+    "effects": { "glow": "soft", "blur": true }
+  },
+  "suggests": [{ "type": "template", "id": "io.github.open-sonara.nocturne-layout" }]
 }
