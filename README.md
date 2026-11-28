@@ -6,9 +6,10 @@ The official themes for [Sonara](https://github.com/Open-Sonara/Sonara), the sel
 |-------|-------|------|
 | [Midnight](themes/midnight) | dark, light | Deep blue-black surfaces with a soft violet accent; rounded font, 12 px corners |
 | [Paper](themes/paper) | light, dark | Warm off-white pages and ink-like text with a terracotta accent; serif font, 6 px corners |
+| [Nocturne](themes/nocturne) | dark | Ink-black with a violet glow over the page (a background image) and a lavender accent; pairs with the Nocturne layout template in the registry (simple sidebar, Now Playing on the right) |
 | [Ultraviolet](themes/ultraviolet) | dark, light | Near-black with a vivid ultraviolet accent (`#ab01e9` in light mode, a brighter shade in dark mode so it stays readable) |
 
-Each folder has a `preview.png`.
+Each folder has a `preview.png`. Nocturne's preview is drawn by hand to show the layout it pairs with; `--preview nocturne` would replace it with the generic swatch.
 
 ## What a theme is
 

@@ -1,0 +1,38 @@
+{
+  "id": "io.github.open-sonara.nocturne",
+  "name": "Nocturne",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "MIT",
+  "description": "Ink-black with a violet glow over the page and a soft lavender accent. Pairs with the Nocturne layout template (simple sidebar, Now Playing on the right). Dark only.",
+  "minimum_sonara_version": "1.0.0",
+  "radius": 10,
+  "font": "system",
+  "images": {
+    "preview": {
+      "url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Themes/main/themes/nocturne/preview.png",
+      "sha256": "e4d2d110ee7ee416bfbb0748299a19837572a53a2c84d357cc65fa311cbc43be"
+    },
+    "background": {
+      "url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Themes/main/themes/nocturne/background.png",
+      "sha256": "cfdead6c6f10e8e383db5476645e6b6af8c86853b809e7d0689deac01def2699"
+    }
+  },
+  "modes": {
+    "dark": {
+      "background": "#110e17",
+      "surface": "#1e1928",
+      "surface_alt": "#2a2436",
+      "text": "#f6f3fd",
+      "text_muted": "#a8a3b3",
+      "accent": "#a58df3",
+      "accent_text": "#110e17",
+      "border": "#2c2638",
+      "danger": "#ff6b81",
+      "success": "#4ade80",
+      "warning": "#fbbf24",
+      "focus": "#c4b5fd"
+    }
+  },
+  "type": "theme"
+}
