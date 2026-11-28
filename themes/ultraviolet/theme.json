@@ -1,0 +1,24 @@
+{
+  "id": "io.github.open-sonara.ultraviolet",
+  "name": "Ultraviolet",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "MIT",
+  "description": "Near-black with a vivid ultraviolet accent (#ab01e9 in light mode, a brighter shade in dark mode so it stays readable).",
+  "minimum_sonara_version": "1.0.0",
+  "radius": 14,
+  "font": "system",
+  "images": { "preview": "preview.png" },
+  "modes": {
+    "dark": {
+      "background": "#0a0710", "surface": "#140e1f", "surface_alt": "#1d152c", "text": "#f4effa",
+      "text_muted": "#a99bbd", "accent": "#d06bff", "accent_text": "#0a0710", "border": "#2c2140",
+      "danger": "#ff6b8b", "success": "#5ee0a0", "warning": "#ffc857", "focus": "#e2a3ff"
+    },
+    "light": {
+      "background": "#faf7fd", "surface": "#ffffff", "surface_alt": "#f1eaf8", "text": "#1a1024",
+      "text_muted": "#62537a", "accent": "#ab01e9", "accent_text": "#ffffff", "border": "#e0d5ec",
+      "danger": "#c0264a", "success": "#127a4a", "warning": "#8f5a00", "focus": "#ab01e9"
+    }
+  }
+}

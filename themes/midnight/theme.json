@@ -1,0 +1,24 @@
+{
+  "id": "io.github.open-sonara.midnight",
+  "name": "Midnight",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "MIT",
+  "description": "Deep blue-black surfaces with a soft violet accent; a calm light mode to match.",
+  "minimum_sonara_version": "1.0.0",
+  "radius": 12,
+  "font": "rounded",
+  "images": { "preview": "preview.png" },
+  "modes": {
+    "dark": {
+      "background": "#0b0d14", "surface": "#141827", "surface_alt": "#1c2134", "text": "#eef0f8",
+      "text_muted": "#9aa3bd", "accent": "#a78bfa", "accent_text": "#0b0d14", "border": "#272d45",
+      "danger": "#ff6b81", "success": "#4ade80", "warning": "#fbbf24", "focus": "#c4b5fd"
+    },
+    "light": {
+      "background": "#f7f8fc", "surface": "#ffffff", "surface_alt": "#eef0f7", "text": "#151a2e",
+      "text_muted": "#566080", "accent": "#5b3fd1", "accent_text": "#ffffff", "border": "#d9dcea",
+      "danger": "#c2283f", "success": "#15803d", "warning": "#92600a", "focus": "#5b3fd1"
+    }
+  }
+}

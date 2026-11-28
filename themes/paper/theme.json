@@ -1,0 +1,24 @@
+{
+  "id": "io.github.open-sonara.paper",
+  "name": "Paper",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "MIT",
+  "description": "Warm off-white pages and ink-like text with a terracotta accent, and a sepia night mode.",
+  "minimum_sonara_version": "1.0.0",
+  "radius": 6,
+  "font": "serif",
+  "images": { "preview": "preview.png" },
+  "modes": {
+    "light": {
+      "background": "#f6f1e7", "surface": "#fffcf5", "surface_alt": "#efe7d8", "text": "#2b2420",
+      "text_muted": "#6b5f55", "accent": "#b4492d", "accent_text": "#ffffff", "border": "#ddd2c0",
+      "danger": "#a8322b", "success": "#2f6b3a", "warning": "#8a5a0a", "focus": "#b4492d"
+    },
+    "dark": {
+      "background": "#1c1814", "surface": "#25201b", "surface_alt": "#2e2822", "text": "#f1e8da",
+      "text_muted": "#b3a693", "accent": "#e3825f", "accent_text": "#1c1814", "border": "#3b332b",
+      "danger": "#f07a6c", "success": "#7fc48a", "warning": "#e2b45a", "focus": "#f0a383"
+    }
+  }
+}
